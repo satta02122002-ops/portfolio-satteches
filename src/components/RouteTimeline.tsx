@@ -1,4 +1,4 @@
-import { experience, nextStop, sections } from "@/content";
+import { experience, sections } from "@/content";
 import { RouteLine } from "./RouteLine";
 import { SectionLabel } from "./SectionLabel";
 
@@ -49,18 +49,6 @@ export function RouteTimeline() {
               </ul>
             </li>
           ))}
-          <li className="relative pl-10 sm:pl-12">
-            <span aria-hidden="true" className="absolute left-0 top-1 h-6 w-6 rounded-full border-2 border-dashed border-accent bg-paper" />
-            <span className="label text-accent">{nextStop.code} · Awaiting booking</span>
-            <h3 className="mt-2 font-display text-xl font-bold sm:text-2xl">{nextStop.title}</h3>
-            <p className="mt-1 text-muted">
-              {nextStop.body}{" "}
-              <a href="#contact" className="link" data-track="contact_click">
-                Talk to me about it
-              </a>
-              .
-            </p>
-          </li>
         </ol>
       </div>
     </section>

@@ -33,12 +33,12 @@ export default function CvPage() {
           <header className="border-b-2 border-ink pb-3 print:border-black">
             <h1 className="font-display text-3xl font-extrabold tracking-tight print:text-[20pt]">{site.name}</h1>
             <p className="mt-0.5 font-semibold">
-              {site.role} · {site.location}, UAE · {site.target}
+              {site.role}, {site.employer} · {site.location}, UAE
             </p>
             <p className="mt-1 text-[0.9rem] text-muted print:text-black">
               <a href={`mailto:${contact.email}`}>{contact.email}</a> · <a href={contact.phoneHref}>{contact.phone}</a> (mobile and WhatsApp) ·{" "}
               <a href={contact.linkedin}>{contact.linkedinLabel}</a> ·{" "}
-              <a href={site.url}>satteches.com</a> · UAE resident visa (cancelled) · Languages: {languages}
+              <a href={site.url}>satteches.com</a> · UAE resident visa (active) · Languages: {languages}
             </p>
           </header>
 

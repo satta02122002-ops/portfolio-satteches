@@ -67,7 +67,7 @@ export function Hero({ preparedFor }: { preparedFor?: string }) {
             ))}
           </dl>
           <div className="label flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-line px-5 py-3 text-muted">
-            <span>JAFZA → Open to work</span>
+            <span>JAFZA → Get in touch</span>
             <a href={`mailto:${contact.email}`} className="link normal-case tracking-normal" data-track="contact_click">
               {contact.email}
             </a>
