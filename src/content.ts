@@ -10,19 +10,19 @@ export const site = {
   url: "https://satteches.com",
   name: "Sattanathan Chandran",
   initials: "SC",
-  title: "Sattanathan Chandran | Logistics Coordinator, Dubai (Freight, Customs, SAP)",
+  title: "Sattanathan Chandran | Logistics Executive, Dubai (Freight, Customs, SAP)",
   description:
-    "Logistics coordinator in JAFZA, Dubai. 99.8% inventory accuracy, zero customs holds on Mirsal 2, SAP S/4HANA, and self-built automation. Open to new roles in the UAE.",
-  role: "Logistics Coordinator",
+    "Logistics executive in JAFZA, Dubai. 99.8% inventory accuracy, zero customs holds on Mirsal 2, SAP S/4HANA, and self-built automation.",
+  role: "Logistics Executive",
+  employer: "Consolidated Shipping Services LLC",
   location: "JAFZA, Dubai",
-  target: "Open to new roles in the UAE",
   /** Date the "zero customs holds" claim was last verified. Update when needed. */
   asOf: "Oct 2026",
   replyTime: "within one working day",
   cvPdf: "/Sattanathan-Chandran-CV.pdf",
   photo: "/images/sattanathan-chandran.webp",
   keywords: [
-    "logistics coordinator Dubai",
+    "logistics executive Dubai",
     "freight forwarding JAFZA",
     "Mirsal 2 customs clearance",
     "SAP MM WM inventory controller",
@@ -46,14 +46,14 @@ export const whatsappLink = (text = "Hi Sattanathan, I saw your portfolio at sat
   contact.whatsapp ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}` : null;
 
 export const waybill = {
-  full: "SATTANATHAN CHANDRAN · DXB / JAFZA · STATUS: OPEN TO NEW ROLES",
-  short: "DXB / JAFZA · OPEN TO NEW ROLES",
+  full: "SATTANATHAN CHANDRAN · DXB / JAFZA · STATUS: LOGISTICS EXECUTIVE, CONSOLIDATED SHIPPING SERVICES",
+  short: "DXB / JAFZA · LOGISTICS EXECUTIVE",
 };
 
 export const hero = {
-  eyebrow: "Logistics Coordinator · JAFZA, Dubai",
+  eyebrow: "Logistics Executive · JAFZA, Dubai",
   h1: "I make freight, customs and warehouse operations faster and more accurate.",
-  sub: "6 years across freight forwarding, 3PL warehousing and UAE customs clearance, with SAP S/4HANA and self-built automation. Open to new roles in the UAE.",
+  sub: "6 years across freight forwarding, 3PL warehousing and UAE customs clearance, with SAP S/4HANA and self-built automation.",
   trust: ["Mirsal 2", "SAP S/4HANA MM & WM", "JAFZA", "FMCG, retail/fashion, e-commerce"],
   headline: [
     { value: "99.8%", label: "inventory accuracy" },
@@ -143,11 +143,11 @@ export const pillars = [
 
 export const about = {
   heading: "Accurate on the floor, compliant at the border, always looking for a faster way.",
-  body: "I'm a logistics professional based in JAFZA, Dubai, with 6 years across freight forwarding, 3PL warehouse operations, UAE customs clearance and manufacturing material flow. I started on the floor of a rail manufacturer, where accuracy and speed came from process, not luck. Most recently I coordinated sea, air and road freight for FMCG, retail/fashion and e-commerce clients. I'm self-taught in Excel VBA, Power BI and Power Automate, and I use them to remove manual work. I'm open to new roles where accuracy, speed and smart automation drive results.",
+  body: "I'm a logistics professional based in JAFZA, Dubai, with 6 years across freight forwarding, 3PL warehouse operations, UAE customs clearance and manufacturing material flow. I started on the floor of a rail manufacturer, where accuracy and speed came from process, not luck. Today I work as a Logistics Executive at Consolidated Shipping Services in JAFZA, handling customer coordination, documentation, customs clearance and inventory. I'm self-taught in Excel VBA, Power BI and Power Automate, and I use them to remove manual work.",
   facts: [
     { k: "Languages", v: "English, Tamil, Malayalam, Hindi" },
     { k: "Based in", v: "Dubai, UAE" },
-    { k: "Visa", v: "UAE resident visa (cancelled)" },
+    { k: "Visa", v: "UAE resident visa (active)" },
     { k: "Education", v: "Diploma in Mechanical Engineering, First Class with Distinction" },
   ],
 };
@@ -165,6 +165,19 @@ export type Role = {
 };
 
 export const experience: Role[] = [
+  {
+    id: "css",
+    code: "DXB · LOGISTICS",
+    title: "Logistics Executive",
+    company: "Consolidated Shipping Services LLC",
+    place: "JAFZA, Dubai",
+    dates: "Dec 2026 – present",
+    current: true,
+    bullets: [
+      "Coordinate with customers and internal and external stakeholders on shipments and day-to-day requirements.",
+      "Prepare shipping and customs documentation, handle customs clearance, and manage inventory and stock records.",
+    ],
+  },
   {
     id: "iss",
     code: "DXB · FREIGHT",
@@ -215,13 +228,6 @@ export const experience: Role[] = [
     ],
   },
 ];
-
-/** Final, open milestone on the route timeline. */
-export const nextStop = {
-  code: "NEXT · UAE",
-  title: "Next logistics role",
-  body: "Freight forwarding, 3PL or contract logistics in the UAE.",
-};
 
 export type CaseStudy = {
   id: string;
@@ -360,7 +366,7 @@ export const awards = [
 
 export const contactCopy = {
   heading: "Hiring for a logistics, freight or warehouse role in the UAE?",
-  body: `Send me the role and I'll reply ${site.replyTime}. I'm open to new roles in freight forwarding, 3PL and contract logistics.`,
+  body: `Send me a message and I'll reply ${site.replyTime}.`,
   success: `Thanks, got it. I'll reply ${site.replyTime}.`,
 };
 
