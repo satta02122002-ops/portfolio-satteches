@@ -2,8 +2,8 @@ import { contact, footer } from "@/content";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line pb-32 pt-10 md:pb-24 print:hidden">
-      <div className="mx-auto flex max-w-[1120px] flex-col gap-3 px-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <footer className="divider pb-32 pt-10 md:pb-24 print:hidden">
+      <div className="wrap flex flex-col gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>{footer}</p>
         <p className="label">
           GitHub:{" "}

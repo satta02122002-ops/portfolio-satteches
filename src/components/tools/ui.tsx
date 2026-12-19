@@ -1,7 +1,7 @@
 "use client";
 
 export const fieldClass =
-  "mt-1 block w-full min-h-11 rounded-md border border-line bg-paper px-3 py-2 text-ink tabular-nums focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-accent";
+  "mt-1.5 block w-full min-h-11 rounded-lg border border-line-strong bg-paper-2 px-3 py-2 text-ink tabular-nums transition-colors hover:border-white/25 focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-accent";
 
 export function NumberField({
   label,

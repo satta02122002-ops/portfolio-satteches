@@ -9,6 +9,7 @@ import { FocusProvider } from "./HiringFocus";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
+import { PointerFX } from "./PointerFX";
 import { ProofStrip } from "./ProofStrip";
 import { RouteTimeline } from "./RouteTimeline";
 import { Skills } from "./Skills";
@@ -19,7 +20,7 @@ import { WaybillStrip } from "./WaybillStrip";
 export function HomePage({ preparedFor, focus = null }: { preparedFor?: string; focus?: Pillar | null }) {
   return (
     <>
-      <a href="#main" className="sr-only-focusable fixed left-4 top-4 z-50 rounded bg-ink px-4 py-3 text-paper">
+      <a href="#main" className="sr-only-focusable fixed left-4 top-4 z-50 rounded-full bg-accent px-5 py-3 font-semibold text-accent-ink">
         Skip to content
       </a>
       <WaybillStrip />
@@ -39,6 +40,7 @@ export function HomePage({ preparedFor, focus = null }: { preparedFor?: string; 
       </FocusProvider>
       <Footer />
       <FastLane />
+      <PointerFX />
     </>
   );
 }
