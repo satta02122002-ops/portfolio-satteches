@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/cv" },
 };
 
-/** ATS-friendly CV: plain headings, real text, single column, no graphics. */
+/** ATS-friendly CV: plain headings, real text, single column; only graphic is the profile photo. */
 export default function CvPage() {
   const languages = about.facts.find((f) => f.k === "Languages")?.v;
   return (
@@ -30,7 +30,8 @@ export default function CvPage() {
         </div>
 
         <article className="rounded-lg border border-line bg-surface p-6 sm:p-10 print:rounded-none print:border-0 print:bg-white print:p-0 print:text-black">
-          <header className="border-b-2 border-ink pb-3 print:border-black">
+          <header className="flex items-start gap-4 border-b-2 border-ink pb-3 print:border-black">
+            <div className="min-w-0 flex-1">
             <h1 className="font-display text-3xl font-extrabold tracking-tight print:text-[20pt]">{site.name}</h1>
             <p className="mt-0.5 font-semibold">
               {site.role}, {site.employer} · {site.location}, UAE
@@ -40,6 +41,15 @@ export default function CvPage() {
               <a href={contact.linkedin}>{contact.linkedinLabel}</a> ·{" "}
               <a href={site.url}>satteches.com</a> · UAE resident visa (active) · Languages: {languages}
             </p>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- plain img so the PDF render needs no image optimizer */}
+            <img
+              src={site.photo}
+              alt={`${site.name}, ${site.role}`}
+              width={640}
+              height={799}
+              className="cv-photo h-auto w-24 shrink-0 rounded-md object-cover sm:w-28"
+            />
           </header>
 
           <section aria-labelledby="cv-summary">

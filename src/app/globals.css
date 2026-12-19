@@ -488,6 +488,10 @@ body {
     color: #000;
     text-decoration: none;
   }
+  .cv .cv-photo {
+    width: 16mm;
+    border-radius: 2mm;
+  }
 }
 
 /* "Hiring for" focus: matching cards get an amber edge. */
