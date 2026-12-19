@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
-import { awards, certifications, contact, education, experience, hero, site, skills, about } from "@/content";
+import { awards, certifications, contact, education, experience, site, skills, about } from "@/content";
 import { PrintButton } from "./PrintButton";
 
 export const metadata: Metadata = {
@@ -45,8 +45,7 @@ export default function CvPage() {
           <section aria-labelledby="cv-summary">
             <h2 id="cv-summary">Summary</h2>
             <p>
-              {hero.sub} Key results: 99.8% inventory accuracy, a daily task cut from 3 hours to 20 minutes with Excel VBA, and
-              zero customs-hold incidents on Mirsal 2 clearances (as of {site.asOf}).
+              {about.body.join(" ")} Key results: {about.highlights.map((h) => h.charAt(0).toLowerCase() + h.slice(1)).join("; ")}. {about.closing}
             </p>
           </section>
 
