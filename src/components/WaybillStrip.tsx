@@ -2,11 +2,14 @@ import { waybill } from "@/content";
 
 export function WaybillStrip() {
   return (
-    <div className="border-b border-line bg-ink text-paper print:hidden">
-      <p className="label mx-auto max-w-[1120px] truncate px-4 py-2 text-[0.6875rem] sm:px-6">
-        <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-full bg-[#2dd4bf] align-middle" />
-        <span className="sm:hidden">{waybill.short}</span>
-        <span className="hidden sm:inline">{waybill.full}</span>
+    <div className="border-b border-line bg-paper-2 text-muted print:hidden">
+      <p className="label wrap flex items-center truncate py-2 text-[0.6875rem]">
+        <span aria-hidden="true" className="relative mr-2.5 inline-flex h-2 w-2 shrink-0">
+          <span className="absolute inset-0 animate-ping rounded-full bg-ok opacity-60 [animation-duration:2.4s]" />
+          <span className="relative h-2 w-2 rounded-full bg-ok" />
+        </span>
+        <span className="truncate sm:hidden">{waybill.short}</span>
+        <span className="hidden truncate sm:inline">{waybill.full}</span>
       </p>
     </div>
   );

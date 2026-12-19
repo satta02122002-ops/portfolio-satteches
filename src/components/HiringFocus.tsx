@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState } from "react";
+import { flushSync } from "react-dom";
 import { hiringFor, type Pillar } from "@/content";
 import { track } from "@/lib/analytics";
 
@@ -19,7 +20,7 @@ export function HiringForSelector() {
   const { focus, setFocus } = useContext(FocusContext);
   const active = hiringFor.find((h) => h.id === focus);
   return (
-    <div className="mt-6 rounded-lg border border-line bg-surface p-4 sm:p-5">
+    <div className="card mt-8 p-5 sm:p-6">
       <fieldset>
         <legend className="label text-muted">I&apos;m hiring for…</legend>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -31,11 +32,18 @@ export function HiringForSelector() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => {
-                  setFocus(on ? null : h.id);
+                  const next = on ? null : h.id;
+                  // Animate the reorder where the browser supports view transitions.
+                  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+                  if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    doc.startViewTransition(() => flushSync(() => setFocus(next)));
+                  } else {
+                    setFocus(next);
+                  }
                   if (!on) track("hiring_for", { focus: h.id });
                 }}
-                className={`min-h-11 rounded-full border px-4 text-[0.95rem] font-semibold transition-colors ${
-                  on ? "border-ink bg-ink text-paper" : "border-line text-ink hover:border-ink"
+                className={`min-h-11 rounded-full border px-5 text-[0.95rem] font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-95 ${
+                  on ? "border-accent bg-accent text-accent-ink" : "border-line-strong text-ink hover:border-ink"
                 }`}
               >
                 {h.label}
@@ -57,6 +65,8 @@ export function HiringForSelector() {
   );
 }
 
+const slug = (k: string) => k.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/-$/, "");
+
 /** Reorders server-rendered items so the ones tagged with the current focus come first. */
 export function FocusOrder({ items, as: Tag = "ul", className }: { items: { key: string; pillars: Pillar[]; node: React.ReactNode }[]; as?: "ul" | "ol"; className?: string }) {
   const { focus } = useContext(FocusContext);
@@ -66,7 +76,11 @@ export function FocusOrder({ items, as: Tag = "ul", className }: { items: { key:
   return (
     <Tag className={className}>
       {sorted.map((i) => (
-        <li key={i.key} className={`flex [&>*]:w-full ${focus && i.pillars.includes(focus) ? "[&>*]:outline-2 [&>*]:outline-offset-2 [&>*]:outline-accent [&>*]:outline-solid" : ""}`}>
+        <li
+          key={i.key}
+          style={{ viewTransitionName: `fo-${slug(i.key)}` } as React.CSSProperties}
+          className={`flex [&>*]:w-full ${focus && i.pillars.includes(focus) ? "focus-match" : ""}`}
+        >
           {i.node}
         </li>
       ))}

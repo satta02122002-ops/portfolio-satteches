@@ -22,18 +22,19 @@ export function FastLane() {
       {/* Desktop: floating pill */}
       <aside
         aria-label="Quick contact"
-        className="fixed bottom-5 right-5 z-40 hidden items-center gap-1 rounded-full border border-line bg-surface/95 p-1.5 pl-4 shadow-[0_12px_32px_-12px_rgb(15_27_45/0.35)] backdrop-blur md:flex print:hidden"
+        className="enter fixed bottom-5 right-5 z-40 hidden items-center gap-1 rounded-full border border-line-strong bg-surface/80 p-1.5 pl-4 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.9)] backdrop-blur-xl md:flex print:hidden"
+        style={{ "--d": "1200ms" } as React.CSSProperties}
       >
         <span className="label mr-2 flex items-center gap-2 text-ok">
           <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-ok" />
           {site.role} · JAFZA
         </span>
-        <a href={`mailto:${contact.email}`} className="btn !min-h-10 rounded-full !px-3 text-sm hover:bg-paper" data-track="contact_click" aria-label={`Email ${contact.email}`}>
+        <a href={`mailto:${contact.email}`} className="btn !min-h-10 rounded-full !px-3 text-sm hover:bg-white/5" data-track="contact_click" aria-label={`Email ${contact.email}`}>
           <Icon d={icons.mail} />
           Email
         </a>
         {wa && (
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn !min-h-10 rounded-full !px-3 text-sm hover:bg-paper" data-track="whatsapp_click">
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn !min-h-10 rounded-full !px-3 text-sm hover:bg-white/5" data-track="whatsapp_click">
             <Icon d={icons.wa} />
             WhatsApp
           </a>
@@ -47,9 +48,9 @@ export function FastLane() {
       {/* Mobile: bottom bar */}
       <nav
         aria-label="Quick contact"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden print:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line-strong bg-paper/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden print:hidden"
       >
-        <p className="label flex items-center justify-center gap-2 border-b border-dashed border-line py-1 text-[0.625rem] text-ok">
+        <p className="label flex items-center justify-center gap-2 border-b border-line py-1 text-[0.625rem] text-ok">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-ok" />
           {site.role} · JAFZA
         </p>

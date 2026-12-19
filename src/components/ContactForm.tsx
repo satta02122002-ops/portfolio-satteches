@@ -6,7 +6,7 @@ import { contact, contactCopy } from "@/content";
 import { track } from "@/lib/analytics";
 
 const input =
-  "mt-1.5 block w-full rounded-md border border-line bg-paper px-3 py-2.5 text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-accent min-h-11";
+  "mt-1.5 block w-full rounded-lg border border-line-strong bg-paper-2 px-3.5 py-2.5 text-ink placeholder:text-muted/70 transition-colors hover:border-white/25 focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-accent min-h-12";
 
 type Values = Record<"name" | "company" | "role" | "email" | "message", string>;
 
@@ -31,7 +31,7 @@ export function ContactForm({ company = "" }: { company?: string }) {
 
   if (state.status === "ok") {
     return (
-      <div role="status" className="flex flex-col items-start justify-center gap-4 rounded-lg border border-line bg-surface p-8">
+      <div role="status" className="card enter flex flex-col items-start justify-center gap-4 p-8">
         <span className="stamp">✓ RECEIVED</span>
         <p className="font-display text-2xl font-bold">{contactCopy.success}</p>
       </div>
@@ -39,7 +39,7 @@ export function ContactForm({ company = "" }: { company?: string }) {
   }
 
   return (
-    <form action={action} className="rounded-lg border border-line bg-surface p-5 sm:p-7">
+    <form action={action} className="card p-5 sm:p-8">
       <p className="label mb-4 text-muted">Booking form · all fields go straight to my inbox</p>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-[0.95rem] font-semibold">
@@ -73,7 +73,15 @@ export function ContactForm({ company = "" }: { company?: string }) {
 
       <div className="mt-5 flex flex-wrap items-center gap-4">
         <button type="submit" disabled={pending} className="btn btn-primary disabled:opacity-60">
+          {pending && (
+            <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-accent-ink/30 border-t-accent-ink" />
+          )}
           {pending ? "Sending…" : "Send message"}
+          {!pending && (
+            <span aria-hidden="true" className="arrow">
+              →
+            </span>
+          )}
         </button>
         <a href={`mailto:${contact.email}`} className="link text-[0.95rem]" data-track="contact_click">
           or email {contact.email}
@@ -81,7 +89,7 @@ export function ContactForm({ company = "" }: { company?: string }) {
       </div>
       <div aria-live="polite" className="mt-4 empty:hidden">
         {state.status === "error" && (
-          <p className="rounded-md border border-accent/50 px-4 py-3 text-[0.95rem]">
+          <p className="rounded-lg border border-accent/50 bg-accent/5 px-4 py-3 text-[0.95rem]">
             {state.message}{" "}
             {state.fallback && (
               <button
