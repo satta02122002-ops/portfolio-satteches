@@ -1,62 +1,65 @@
 @import "tailwindcss";
 
-/* Manifest palette (docs/BLUEPRINT.md → Design direction). All pairs WCAG AA. */
+/*
+ * Dark identity: midnight base, charcoal bands, soft-white text, electric amber accent.
+ * Text pairs meet WCAG AA on --bg, --bg-2 and --surface.
+ */
 :root {
-  --bg: #f4f1ea;
-  --surface: #fbf9f4;
-  --ink: #0f1b2d;
-  --muted: #4b5b6e;
-  --accent: #c2410c;
-  --accent-ink: #ffffff;
-  --ok: #0b6b5f;
-  --line: rgb(15 27 45 / 0.14);
-  --grid: rgb(15 27 45 / 0.05);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1220;
-    --surface: #111a2c;
-    --ink: #ede9df;
-    --muted: #9aa8ba;
-    --accent: #fb923c;
-    --accent-ink: #0b1220;
-    --ok: #2dd4bf;
-    --line: rgb(237 233 223 / 0.16);
-    --grid: rgb(237 233 223 / 0.05);
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0b1220;
-  --surface: #111a2c;
-  --ink: #ede9df;
-  --muted: #9aa8ba;
-  --accent: #fb923c;
-  --accent-ink: #0b1220;
-  --ok: #2dd4bf;
-  --line: rgb(237 233 223 / 0.16);
-  --grid: rgb(237 233 223 / 0.05);
+  --bg: #07090f;
+  --bg-2: #0d1017;
+  --surface: #121722;
+  --surface-2: #181e2b;
+  --ink: #edeff3;
+  --muted: #9aa1ae;
+  --accent: #ff9a3c;
+  --accent-ink: #07090f;
+  --ok: #3dd6b5;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --grid: rgb(255 255 255 / 0.035);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.8);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: dark;
+}
+
+/* Printing (the /cv PDF) keeps the original light document palette. */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --bg-2: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --ink: #0f1b2d;
+    --muted: #4b5b6e;
+    --accent: #c2410c;
+    --accent-ink: #ffffff;
+    --ok: #0b6b5f;
+    --line: rgb(15 27 45 / 0.14);
+    --line-strong: rgb(15 27 45 / 0.24);
+    color-scheme: light;
+  }
 }
 
 @theme inline {
   --color-paper: var(--bg);
+  --color-paper-2: var(--bg-2);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-ok: var(--ok);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
   --animate-stamp: stamp 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
-  --animate-route: route 800ms ease-out both;
+  --animate-rise: rise 760ms var(--ease) both;
+  --animate-fade: fade 600ms ease-out both;
+  --animate-pulse-ring: pulse-ring 2.2s ease-out infinite;
 
   @keyframes stamp {
     from {
@@ -68,19 +71,39 @@
       transform: scale(1) rotate(-2deg);
     }
   }
-  @keyframes route {
+  @keyframes rise {
     from {
-      transform: scaleY(0);
+      opacity: 0;
+      transform: translateY(var(--rise, 24px));
     }
     to {
-      transform: scaleY(1);
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgb(255 154 60 / 0.45);
+    }
+    80%,
+    100% {
+      box-shadow: 0 0 0 12px rgb(255 154 60 / 0);
     }
   }
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
+  background: var(--bg);
 }
 
 body {
@@ -88,12 +111,20 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
-@media (min-width: 768px) {
+/* Keep the printed CV on the original type metrics (one page). */
+@media print {
+  body {
+    line-height: 1.6;
+  }
+}
+
+@media screen and (min-width: 768px) {
   body {
     font-size: 1.125rem;
   }
@@ -105,94 +136,252 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 @layer components {
-/* Pallet-floor grid used behind the proof strip and hero. */
-.bg-grid {
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1200px;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
 
-/* Small-caps waybill labels. */
-.label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+  .section {
+    position: relative;
+    padding-block: 4.5rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 7rem;
+    }
+  }
+  .band {
+    background: var(--bg-2);
+  }
+  /* Hairline that fades out at both ends, between sections. */
+  .divider {
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, var(--line-strong), transparent) 1;
+  }
 
-/* Rubber-stamp chips: the box rotates, the text stays readable. */
-.stamp {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--ok);
-  border: 2px solid currentColor;
-  border-radius: 4px;
-  padding: 0.15rem 0.5rem;
-  transform: rotate(-2deg);
-  white-space: nowrap;
-}
+  .h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem);
+    text-wrap: balance;
+  }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0 1.25rem;
-  border-radius: 6px;
-  font-weight: 600;
-  line-height: 1.1;
-  transition: background-color 150ms, color 150ms, border-color 150ms, transform 150ms;
-}
-.btn:active {
-  transform: translateY(1px);
-}
-.btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.btn-primary:hover {
-  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
-}
-.btn-ghost {
-  border: 1.5px solid var(--ink);
-  color: var(--ink);
-}
-.btn-ghost:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
+  /* Faint floor grid behind the hero and proof. */
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .grid-fade {
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+  }
 
-.link {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
-.link:hover {
-  text-decoration-thickness: 2px;
-}
+  /* Small-caps waybill labels. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
 
-.sr-only-focusable:not(:focus) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
+  .card {
+    position: relative;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 40%), var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-hover {
+    transition:
+      transform 300ms var(--ease),
+      border-color 300ms,
+      background-color 300ms;
+  }
+  @media (hover: hover) {
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgb(255 154 60 / 0.35);
+    }
+  }
+  /* Cursor-following light on cards (position set by Spotlight). */
+  .spot::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, -40%), rgb(255 154 60 / 0.09), transparent 60%);
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+  .spot:hover::after {
+    opacity: 1;
+  }
+
+  /* Rubber-stamp chips: the box rotates, the text stays readable. */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--ok);
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    padding: 0.15rem 0.5rem;
+    transform: rotate(-2deg);
+    white-space: nowrap;
+    background: rgb(61 214 181 / 0.06);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    background: rgb(255 255 255 / 0.02);
+    transition:
+      border-color 200ms,
+      color 200ms,
+      background-color 200ms;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1.1;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      background-color 200ms,
+      color 200ms,
+      border-color 200ms,
+      transform 200ms var(--ease),
+      box-shadow 200ms;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 8px 24px -10px rgb(255 154 60 / 0.55);
+  }
+  /* Light sweep across the primary button on hover. */
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 700ms var(--ease);
+  }
+  @media (hover: hover) {
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -12px rgb(255 154 60 / 0.65);
+    }
+    .btn-primary:hover::before {
+      transform: translateX(120%);
+    }
+  }
+  .btn-ghost {
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    background: rgb(255 255 255 / 0.02);
+  }
+  @media (hover: hover) {
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      background: rgb(255 255 255 / 0.06);
+      transform: translateY(-2px);
+    }
+  }
+  .btn .arrow {
+    transition: transform 250ms var(--ease);
+  }
+  .btn:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Scroll reveals (see Reveal.tsx). Server HTML is always the final state. */
+  .reveal-armed {
+    opacity: 0;
+    transform: translateY(var(--rise, 24px));
+  }
+  .reveal-shown {
+    animation: rise 760ms var(--ease) both;
+  }
+
+  /* Hero headline: words rise in on first paint. */
+  .word {
+    display: inline-block;
+    animation: rise 800ms var(--ease) both;
+    animation-delay: calc(120ms + var(--i) * 55ms);
+    --rise: 0.45em;
+  }
+  .enter {
+    animation: rise 900ms var(--ease) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Tools: smooth bar fills and panel swaps. */
+  #tools [style*="width"] {
+    transition: width 600ms var(--ease);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -203,7 +392,13 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .reveal-armed {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -293,4 +488,16 @@ body {
     color: #000;
     text-decoration: none;
   }
+}
+
+/* "Hiring for" focus: matching cards get an amber edge. */
+.focus-match .card {
+  border-color: rgb(255 154 60 / 0.55);
+  box-shadow:
+    0 0 0 1px rgb(255 154 60 / 0.3),
+    var(--shadow);
+}
+::view-transition-group(*) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
