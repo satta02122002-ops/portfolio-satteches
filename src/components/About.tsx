@@ -52,7 +52,7 @@ export function About() {
               <figure className="card overflow-hidden p-2">
                 <Image
                   src={site.photo}
-                  alt={`${site.name}, ${site.role}, in a navy suit`}
+                  alt={`${site.name}, ${site.role}, in a grey blazer`}
                   width={640}
                   height={799}
                   sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
