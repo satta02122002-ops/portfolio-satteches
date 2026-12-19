@@ -12,7 +12,19 @@ export function About() {
             <h2 id="about-title" className="font-display text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
               {about.heading}
             </h2>
-            <p className="mt-6 max-w-[42rem] text-pretty">{about.body}</p>
+            {about.body.map((para) => (
+              <p key={para} className="mt-6 max-w-[42rem] text-pretty">
+                {para}
+              </p>
+            ))}
+            <ul className="mt-4 max-w-[42rem] space-y-2">
+              {about.highlights.map((h) => (
+                <li key={h} className="relative pl-5 text-pretty before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-sm before:bg-accent">
+                  {h}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 max-w-[42rem] text-pretty">{about.closing}</p>
 
             <ol className="mt-10 grid gap-4 md:grid-cols-3">
               {pillars.map((p, i) => (

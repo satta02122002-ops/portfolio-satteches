@@ -143,7 +143,15 @@ export const pillars = [
 
 export const about = {
   heading: "Accurate on the floor, compliant at the border, always looking for a faster way.",
-  body: "I'm a logistics professional based in JAFZA, Dubai, with 6 years across freight forwarding, 3PL warehouse operations, UAE customs clearance and manufacturing material flow. I started on the floor of a rail manufacturer, where accuracy and speed came from process, not luck. Today I work as a Logistics Executive at Consolidated Shipping Services in JAFZA, handling customer coordination, documentation, customs clearance and inventory. I'm self-taught in Excel VBA, Power BI and Power Automate, and I use them to remove manual work.",
+  body: [
+    "I'm a Logistics Executive at Consolidated Shipping Services in JAFZA, Dubai. I handle customer coordination, documentation, customs clearance and inventory. I have 6 years across freight forwarding, 3PL warehousing and UAE customs.",
+  ],
+  highlights: [
+    "99.8% inventory accuracy in SAP S/4HANA (Alstom)",
+    "Daily stock clearance cut from 3 hours to 20 minutes with Excel VBA (GSI Excellence Award)",
+    "Zero customs-hold incidents on Mirsal 2 clearances (ISS Global Forwarding)",
+  ],
+  closing: "I'm self-taught in Excel VBA, Power BI and Power Automate, and I use them to remove manual work.",
   facts: [
     { k: "Languages", v: "English, Tamil, Malayalam, Hindi" },
     { k: "Based in", v: "Dubai, UAE" },
