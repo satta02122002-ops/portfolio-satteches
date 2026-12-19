@@ -9,10 +9,12 @@ const root = new URL("../", import.meta.url);
 const font = (f) => readFile(new URL(`src/assets/${f}`, root));
 const h = (type, style, children) => ({ type, props: { style: { display: "flex", ...style }, children } });
 
+const photo = `data:image/jpeg;base64,${(await readFile(new URL("src/assets/og-photo.jpg", root))).toString("base64")}`;
+
 const card = (x) =>
-  h("div", { flexDirection: "column", flex: 1, background: "#fbf9f4", border: "2px solid rgba(15,27,45,0.15)", borderRadius: 12, padding: "24px 24px" }, [
-    h("div", { fontFamily: "Archivo", fontSize: 42, fontWeight: 800, color: "#c2410c", letterSpacing: -1, whiteSpace: "nowrap" }, x.value),
-    h("div", { fontSize: 26, color: "#4b5b6e", marginTop: 4 }, x.label),
+  h("div", { flexDirection: "column", flexGrow: 1, flexShrink: 0, background: "#121722", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 16, padding: "16px 18px" }, [
+    h("div", { fontFamily: "Archivo", fontSize: 32, fontWeight: 800, color: "#ff9a3c", letterSpacing: -1, whiteSpace: "nowrap" }, x.value),
+    h("div", { fontSize: 20, color: "#9aa1ae", marginTop: 4 }, x.label),
   ]);
 
 const image = h(
@@ -21,21 +23,30 @@ const image = h(
     width: "100%",
     height: "100%",
     flexDirection: "column",
-    background: "#f4f1ea",
+    background: "#07090f",
     backgroundImage:
-      "linear-gradient(rgba(15,27,45,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(15,27,45,0.06) 1px, transparent 1px)",
-    backgroundSize: "40px 40px",
-    color: "#0f1b2d",
+      "radial-gradient(circle at 88% 30%, rgba(255,154,60,0.16), transparent 45%), linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)",
+    backgroundSize: "100% 100%, 40px 40px, 40px 40px",
+    color: "#edeff3",
     fontFamily: "Plex",
   },
   [
-    h("div", { background: "#0f1b2d", color: "#f4f1ea", padding: "18px 64px", fontSize: 22, letterSpacing: 3 }, waybill.full.replace(/^.*?· /, "")),
-    h("div", { flexDirection: "column", padding: "56px 64px 0", flex: 1 }, [
-      h("div", { fontFamily: "Archivo", fontSize: 80, fontWeight: 800, letterSpacing: -2, lineHeight: 1 }, site.name),
-      h("div", { fontSize: 36, marginTop: 18, color: "#4b5b6e" }, `${site.role} · ${site.location} · Freight, Customs, SAP`),
-      h("div", { gap: 24, marginTop: "auto", marginBottom: 56 }, hero.headline.map(card)),
+    h("div", { alignItems: "center", gap: 14, background: "#0d1017", borderBottom: "1px solid rgba(255,255,255,0.08)", color: "#9aa1ae", padding: "16px 64px", fontSize: 19, letterSpacing: 3 }, [
+      h("div", { width: 12, height: 12, borderRadius: 6, background: "#3dd6b5" }, []),
+      h("div", {}, waybill.full.replace(/^.*?· /, "")),
     ]),
-    h("div", { height: 14, background: "#c2410c" }, []),
+    h("div", { flex: 1, padding: "44px 64px 48px", gap: 48 }, [
+      h("div", { flexDirection: "column", flex: 1 }, [
+        h("div", { fontFamily: "Archivo", fontSize: 68, fontWeight: 800, letterSpacing: -2, lineHeight: 1.02 }, site.name),
+        h("div", { fontSize: 26, marginTop: 18, color: "#edeff3" }, `${site.role} · ${site.employer}`),
+        h("div", { fontSize: 24, marginTop: 8, color: "#9aa1ae" }, `${site.location} · Freight, Customs, SAP`),
+        h("div", { gap: 14, marginTop: "auto" }, hero.headline.map(card)),
+      ]),
+      h("div", { width: 300, height: 375, marginTop: 8, borderRadius: 20, border: "2px solid rgba(255,154,60,0.55)", overflow: "hidden", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }, [
+        { type: "img", props: { src: photo, width: 300, height: 375, style: { objectFit: "cover" } } },
+      ]),
+    ]),
+    h("div", { height: 8, background: "#ff9a3c" }, []),
   ],
 );
 
